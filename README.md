@@ -111,6 +111,27 @@ layer only covers a 4:3 screen, so the mod adds copies of it to the sides
 while the wide view is on. Scenery near the far edges can appear late at the
 widest settings.
 
+The same moments of the first story at each setting (the pictures cycle):
+
+**Original 4:3**
+
+![Dark Tales at the original 4:3](https://github.com/unbalanced69/DarkTalesRecompilation/raw/media/widescreen/4x3.webp)
+
+**16:9**
+
+![Dark Tales at 16:9](https://github.com/unbalanced69/DarkTalesRecompilation/raw/media/widescreen/16x9.webp)
+
+**21:9**
+
+![Dark Tales at 21:9](https://github.com/unbalanced69/DarkTalesRecompilation/raw/media/widescreen/21x9.webp)
+
+**32:9**
+
+![Dark Tales at 32:9](https://github.com/unbalanced69/DarkTalesRecompilation/raw/media/widescreen/32x9.webp)
+
+The pictures live on the repository's separate `media` branch, which shares
+no history with `master` (`git clone --single-branch` skips them).
+
 ## Saves
 
 Memory cards are standard 128 KB raw images (`.mcd`), readable by emulators,
