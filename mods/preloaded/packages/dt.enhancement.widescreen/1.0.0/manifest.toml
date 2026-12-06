@@ -1,0 +1,46 @@
+format_version = 11
+id = "dt.enhancement.widescreen"
+version = "1.0.0"
+name = "Widescreen"
+author = "DarkTalesRecomp"
+description = "Widescreen and ultrawide views for Dark Tales."
+resolver = "declarative"
+
+[[target]]
+game_id = "SLPS-02316"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen / Ultrawide"
+description = "Renders the 3D story scenes wider than the original 4:3 instead of stretching them. Pick 16:9, 21:9 ultrawide, 32:9 super-ultrawide, or Fit to Window. Logos, movies, the title and menus stay 4:3. Off by default. Scenery near the far edges may appear late at the widest settings. Applies from the next start."
+group = "Display"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "widescreen"
+id = "aspect"
+label = "Aspect ratio"
+description = "21:9 suits most ultrawide monitors; 32:9 suits super-ultrawide (dual-QHD) panels. Fit to Window follows the window's shape from 4:3 up."
+type = "choice"
+default = "21:9"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9 (widescreen)"
+
+[[option.choice]]
+value = "21:9"
+label = "21:9 (ultrawide)"
+
+[[option.choice]]
+value = "32:9"
+label = "32:9 (super ultrawide)"
+
+[[option.choice]]
+value = "fit"
+label = "Fit to window"
+
+[[plugin]]
+feature = "widescreen"
+id = "dt.widescreen"

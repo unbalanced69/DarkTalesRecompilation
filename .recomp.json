@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "DarkTales",
+  "system": "PS1",
+  "type": "recomp",
+  "toolchain": "psxrecomp",
+  "status": "exploring",
+  "project": "DarkTalesRecomp",
+  "original": {
+    "region": "Japan",
+    "serial": "SLPS-02316"
+  }
+}

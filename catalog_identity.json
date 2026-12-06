@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "DarkTales",
+    "id": "SLPS-02316",
+    "boot_exe": "SLPS_023.16"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "1999",
+    "region": "Japan",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Dark Tales - From the Lost Soul (Japan).cue",
+    "bin_name": "Dark Tales - From the Lost Soul (Japan) (Track 1).bin",
+    "track_counts": [
+      2
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 671213760,
+      "md5": "a14b779139f689a2c0314ef2608c50ad",
+      "sha1": "54b535e8ab3ad5f9dc3699682f681ec2c110b75a",
+      "crc32": "d3f66c33"
+    },
+    "disc_fp": "ba93f4ba04c8c8fc3199b35d55921528564d77cd5a9fd3ac6e3874a4dc1db939"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x80022E64",
+    "text_size": "0x0005C800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 565,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

@@ -1,0 +1,159 @@
+# Dark Tales: From the Lost Soul, Recompiled
+
+A native PC build of *Dark Tales: From the Lost Soul* (PlayStation, Japan,
+SLPS-02316, Sammy / Vertex / ZERO, 1999). The game's MIPS executable is
+statically recompiled to C by
+[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) and linked
+against a runtime that stands in for the console hardware. It is an ordinary
+Windows program, not an emulator.
+
+**This repository contains no game data.** No disc images, no extracted
+executables, no BIOS, no recompiled code. You build everything from your own
+copy of the game.
+
+## Status
+
+| Area | State |
+| --- | --- |
+| Boot, logos, intro movie (STR/MDEC) | works |
+| Title menu, story select | works |
+| Story opening movie, skip with START | works |
+| In-game 3D scenes, HUD, pause menu | works in scripted tests (first story, 48k frames in game) |
+| Stories 2 and 3 | locked until the previous story is finished (as on PlayStation); not yet tested |
+| Code overlays (`PROG\*.PRG`) | compiled to native code on first load and cached |
+| Audio (movies, menus, in game) | plays |
+| Memory card | LOAD reads the card correctly (blank card: "no file"); saving happens after a story ending and is not yet tested |
+| Long unattended soak | 100,000 frames of attract mode, no errors |
+| Widescreen / ultrawide | optional mod: 16:9, 21:9, 32:9 or Fit to Window for the 3D story scenes (first story tested) |
+| Platforms | Windows 10/11 x64 only so far |
+
+The game streams models, speech/music (XA) and movies (STR) from your disc
+image at run time.
+
+## Requirements (Windows 10/11 x64)
+
+- Your own dump of *Dark Tales - From the Lost Soul (Japan)* as `.cue` +
+  `.bin` (one data track, one audio track). SHA-1 of the data track
+  (Track 1): `54b535e8ab3ad5f9dc3699682f681ec2c110b75a`.
+- Git for Windows: `winget install Git.Git`
+- The RetroPorting toolchain (clang, CMake, Ninja, Python, SDL3): download
+  `cmake-clang-v1-windows-x64.zip` from
+  [RetroPorting-Toolchains releases](https://github.com/RetroPortingToolKit/RetroPorting-Toolchains/releases)
+  and unzip it to `%USERPROFILE%\retcomm-toolchain` (or set
+  `PSXRECOMP_TOOLCHAIN_DIR`).
+- Several GB of free disk and 8 GB+ RAM.
+
+No BIOS dump is needed: the build uses the bundled open-source OpenBIOS.
+
+## Build
+
+```powershell
+git clone --recurse-submodules <this repository>
+cd DarkTalesRecomp
+powershell -ExecutionPolicy Bypass -File scripts\install-hooks.ps1
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 "D:\Games\Dark Tales - From the Lost Soul (Japan).cue"
+```
+
+`setup.ps1` builds the recompiler, checks your disc against the known
+release, extracts the executable into `disc\` and checks its SHA-1,
+recompiles it into `generated\`, builds the game into `build-release\`, and
+records where your disc is so the game can stream from it. All of those
+folders are gitignored.
+
+| Variable | Effect |
+| --- | --- |
+| `JOBS` | build parallelism. Default: one job per 4 GB of RAM. Too many jobs runs out of memory, and the compiler then dies without a message. |
+| `DT_SKIP_VERIFY=1` | skip the SHA-1 checks (other revisions; untested) |
+| `PSXRECOMP_FRAMEWORK` | build against another psxrecomp checkout |
+| `PSXRECOMP_TOOLCHAIN_DIR` | toolchain location |
+| `BUILD_DIR` | build folder (default `build-release`) |
+
+## Play
+
+```powershell
+.\DarkTales.ps1
+```
+
+The launcher window opens first (settings, controls, BIOS/disc check). Press
+Play. Pass `--no-launcher` to go straight into the game.
+
+| Variable | Effect |
+| --- | --- |
+| `DT_DISC` | disc image (default: the one `setup.ps1` recorded) |
+| `DT_MEMCARD_DIR` | memory card folder (default `%APPDATA%\dark-tales-recomp`) |
+
+This is the Japanese release: **Circle confirms, Cross cancels.** START skips
+movies and pauses in game.
+
+## Controls
+
+Keyboard (rebind in the launcher's Controls page or `build-release\keybinds.ini`):
+
+| PlayStation | Key |
+| --- | --- |
+| D-pad | Arrow keys |
+| Cross / Circle / Square / Triangle | X / S / Z / A |
+| L1 / R1 / L2 / R2 | Q / W / E / R |
+| Start / Select | Enter / Right Shift |
+| Fullscreen | Alt+Enter or Ctrl+F |
+
+Gamepads are picked up through SDL's game-controller database (Xbox,
+DualShock/DualSense, Switch Pro and others) and map by position.
+
+## Widescreen and ultrawide
+
+Off by default. In the launcher open **Mods**, enable **Widescreen /
+Ultrawide** and pick 16:9, 21:9, 32:9 or Fit to Window; it applies from the
+next start. The 3D story scenes are drawn wider (more of the scene, not a
+stretch). Logos, movies, the title screen and the menus stay 4:3 with side
+bars, and the in-game HUD keeps its 4:3 position. The game's scrolling fog
+layer only covers a 4:3 screen, so the mod adds copies of it to the sides
+while the wide view is on. Scenery near the far edges can appear late at the
+widest settings.
+
+## Saves
+
+Memory cards are standard 128 KB raw images (`.mcd`), readable by emulators,
+stored in `%APPDATA%\dark-tales-recomp` unless `DT_MEMCARD_DIR` says
+otherwise.
+
+## Options
+
+Runtime command-line options (pass through `DarkTales.ps1`):
+
+| Option | Effect |
+| --- | --- |
+| `--no-launcher` | skip the launcher |
+| `--disc <cue>` | disc image |
+| `--memcard-dir <dir>` | memory card folder |
+| `--renderer software\|opengl\|vulkan` | renderer |
+| `--capture-out <dir> --capture-every N --exit-at-frame N` | unattended run in a hidden window: write frames as PNG and exit |
+| `--capture-wav <file>` | record the audio output |
+| `--input-script <file>` | scripted input: lines of `<frame> BUTTON+BUTTON`, `-` releases |
+
+`scripts\playthrough.ps1 -Out work\run1 -Frames 6000 [-InputScript <file>] [-Wav] [-DebugServer]`
+wraps the capture options for debugging runs. `-DebugServer` opens the
+runtime's TCP debug server on port 4395. The framework's environment
+variables are documented in `psxrecomp\docs`.
+
+Volume, internal resolution, filtering and similar settings live in the
+launcher and persist in `settings.toml` beside the executable.
+
+## Contributing
+
+- Never commit game data. The pre-commit hook (`scripts\install-hooks.ps1`)
+  refuses disc images, executables, overlays, saves, dumps, anything under
+  `generated\`/`disc\`/`build*\`/`work\`, and any file over 2 MB.
+- Never edit `generated\`. Fix the seed list (`seeds\ghidra_funcs.txt`),
+  `game.toml`, or the framework, then regenerate.
+- Framework fixes go to the psxrecomp submodule on branch
+  `feature/dark-tales-support`; commit and push them there first, then commit
+  the new submodule pointer here.
+
+## Legal
+
+Not affiliated with or endorsed by Sammy, Vertex, ZERO or Sony Interactive
+Entertainment. You must supply your own legally obtained copy of the game.
+psxrecomp is licensed under PolyForm Noncommercial 1.0.0 (see
+`psxrecomp\LICENSE` and `psxrecomp\PERMISSIONS.md`); this project is
+noncommercial.

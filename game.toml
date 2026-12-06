@@ -1,0 +1,63 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Dark Tales - From the Lost Soul"
+id = "SLPS-02316"
+players = 1
+exe = "disc/SLPS_023.16"
+# Local cue sheet that scripts/setup.ps1 writes from YOUR image (its FILE lines
+# point at your .bin tracks); disc/ is gitignored.
+disc = "disc/Dark Tales - From the Lost Soul (Japan).cue"
+load_address = "0x80010000"
+entry_pc = "0x80022E64"
+text_size = "0x0005C800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Dark Tales - From the Lost Soul (Japan) (Track 1).bin"
+cue_name = "Dark Tales - From the Lost Soul (Japan).cue"
+boot_exe = "SLPS_023.16"
+known_sizes = [671213760]
+known_md5 = [
+  "a14b779139f689a2c0314ef2608c50ad",
+]
+known_sha1 = [
+  "54b535e8ab3ad5f9dc3699682f681ec2c110b75a",
+]
+known_crc32 = [
+  "d3f66c33",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Dark Tales - From the Lost Soul"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"   # widescreen is opt-in through the Mods page (dt.enhancement.widescreen)
+
+# Used only when the widescreen mod selects a wider view; inert at 4:3.
+[widescreen]
+# The stories are 3D scenes with no sprite-tag helper: a frame that projects
+# vertices through the GTE is gameplay (native-wide); a frame that projects
+# none (logos, STR movies, the 2D title and menus) stays 4:3.
+gte_game_mode = true
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 2
+required_disc_fp = "ba93f4ba04c8c8fc3199b35d55921528564d77cd5a9fd3ac6e3874a4dc1db939"
