@@ -133,3 +133,8 @@ S[CL][UEP][SMD]_[0-9][0-9][0-9].[0-9][0-9]
 *.sav
 *.state
 overlay_captures*.json
+
+# Clean Audio pack built from your disc (tools/audio/clean_xa.py): game-derived
+dt-audio/
+xa_clean.idx
+xa_clean.pcm

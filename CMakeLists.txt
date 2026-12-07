@@ -56,6 +56,7 @@ psxrecomp_add_game_runtime(psx-runtime
     # Trusted title plugins (mods/preloaded/packages selects them by id).
     EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/dt_captions.c"
                    "${CMAKE_CURRENT_SOURCE_DIR}/src/dt_widescreen.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/dt_audio.c"
 )
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy

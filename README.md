@@ -26,6 +26,7 @@ copy of the game.
 | Long unattended soak | 100,000 frames of attract mode, no errors |
 | Widescreen / ultrawide | optional mod: 16:9, 21:9, 32:9 or Fit to Window for the 3D story scenes (first story tested) |
 | English captions | optional mod, on by default: English captions for the spoken Japanese, and English versions of the Japanese text pictures (menus, memory card messages, newspaper headlines) |
+| Clean audio | optional mod: less hiss in speech and music, band-limited 44.1 kHz conversion, levelled peaks; off = the original sound, unchanged |
 | Platforms | Windows 10/11 x64 only so far |
 
 The game streams models, speech/music (XA) and movies (STR) from your disc
@@ -161,6 +162,43 @@ in the feature's **Caption file** setting. Each line is
 `tools\captions\` holds the scripts that build both parts from your own disc
 (map the XA streams, decode, transcribe, build the table, draw the English
 text pictures from a texture dump); see the comment at the top of each.
+
+## Clean audio
+
+Off by default; off plays the original sound exactly as before. In the
+launcher open **Mods**, enable **Clean Audio** (group Audio); it applies from
+the next start. It has three switches, all on by default:
+
+- **Reduce hiss in speech and music**: plays a cleaned copy of the game's
+  speech and music (4-bit XA-ADPCM on the disc) in place of the original,
+  sector by sector, so timing and lip sync are unchanged. The noise reduction
+  is deliberately gentle and never cuts more than 12 dB. This part needs a
+  pack built from your own disc (below); without one it does nothing.
+- **Smoother highs**: the runtime normally steps the 37.8 kHz speech and
+  music up to 44.1 kHz with straight-line interpolation, which folds a harsh,
+  gritty edge into the treble. This converts it with a band-limited filter
+  instead (spurious tones 80-100 dB down instead of 3-60 dB).
+- **Level loud moments**: mixes with headroom and a peak limiter, so loud
+  sound effects over music are levelled instead of flattened into crackle.
+
+A fourth switch, **Brighter sound effects** (off), uses cubic instead of the
+PlayStation's Gaussian interpolation for sound effects; it keeps more treble
+but also lets through more aliasing.
+
+Build the pack once (about a minute with a CUDA GPU; Python with `numpy`,
+`numba` and `torch`, for example the same environment as the captions tools):
+
+```powershell
+python tools\captions\xa_map.py "D:\Games\Dark Tales - From the Lost Soul (Japan) (Track 1).bin" work\xa_map.json
+python tools\audio\clean_xa.py "D:\Games\Dark Tales - From the Lost Soul (Japan) (Track 1).bin" work\xa_map.json build-release\dt-audio
+```
+
+It writes `xa_clean.idx` and `xa_clean.pcm` (about 900 MB) to `dt-audio\`
+beside the game, where the mod looks by default; to keep them elsewhere, pick
+that folder in the feature's **Cleaned audio pack** setting. The pack is made
+from your disc: it is gitignored and must never be shared or committed.
+`--sample 181,96,4` writes before/after WAVs of a few streams instead, to
+listen first.
 
 ## Saves
 

@@ -1,4 +1,4 @@
-psxrecomp=ddfdaae2 (ddfdaae25d7991f11fbb37f47008cc830a98f403)
+psxrecomp=8ffd5d9c (8ffd5d9c7f229e4fdf89cfb33ad250428360b831)
 recomp-ui=41db92d (41db92da418e48eebd8d6ff7bcbd83c87a219738)
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)

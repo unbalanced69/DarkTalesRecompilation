@@ -1,0 +1,61 @@
+format_version = 11
+id = "dt.enhancement.audio"
+version = "1.0.0"
+name = "Clean Audio"
+author = "DarkTalesRecomp"
+description = "Cleaner speech, music and sound effects for Dark Tales. Off = the original sound."
+resolver = "declarative"
+
+[[target]]
+game_id = "SLPS-02316"
+
+[[feature]]
+id = "audio"
+name = "Clean Audio"
+description = "Off plays the original sound. On cleans it up: less hiss in the speech and music, no harsh high-frequency edge from the 37.8 kHz to 44.1 kHz conversion, and loud moments levelled instead of flattened. The hiss reduction needs a pack built from your own disc (tools\\audio\\clean_xa.py, see the README); the other parts work without it. Off by default. Applies from the next start."
+group = "Audio"
+default_enabled = false
+
+[[option]]
+feature = "audio"
+id = "clean_xa"
+label = "Reduce hiss in speech and music"
+description = "Plays the cleaned speech and music from the pack built from your disc. Without a pack this does nothing."
+type = "boolean"
+default = "true"
+
+[[option]]
+feature = "audio"
+id = "smooth"
+label = "Smoother highs"
+description = "Converts speech and music to 44.1 kHz with a band-limited filter instead of straight-line steps, which removes the harsh, gritty edge."
+type = "boolean"
+default = "true"
+
+[[option]]
+feature = "audio"
+id = "limiter"
+label = "Level loud moments"
+description = "Mixes with headroom and a peak limiter, so gunshots and screams over music are levelled instead of flattened (crackle)."
+type = "boolean"
+default = "true"
+
+[[option]]
+feature = "audio"
+id = "crisp_sfx"
+label = "Brighter sound effects"
+description = "Cubic instead of the PlayStation's Gaussian interpolation for sound effects. Keeps more treble but also lets through more aliasing on high-pitched effects. Off by default."
+type = "boolean"
+default = "false"
+
+[[resource]]
+feature = "audio"
+id = "pack"
+label = "Cleaned audio pack"
+description = "Folder holding xa_clean.idx and xa_clean.pcm, built from your disc by tools\\audio\\clean_xa.py. Leave unset to use the dt-audio folder beside the game, where the tool puts it."
+format = "directory"
+required = false
+
+[[plugin]]
+feature = "audio"
+id = "dt.audio"
