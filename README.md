@@ -165,7 +165,8 @@ text pictures from a texture dump); see the comment at the top of each.
 
 ## Clean audio
 
-Off by default; off plays the original sound exactly as before. In the
+Off by default; off plays the original sound, through the PlayStation's own
+filter as on the console. In the
 launcher open **Mods**, enable **Clean Audio** (group Audio); it applies from
 the next start. It has three switches, all on by default:
 
@@ -174,10 +175,11 @@ the next start. It has three switches, all on by default:
   sector by sector, so timing and lip sync are unchanged. The noise reduction
   is deliberately gentle and never cuts more than 12 dB. This part needs a
   pack built from your own disc (below); without one it does nothing.
-- **Smoother highs**: the runtime normally steps the 37.8 kHz speech and
-  music up to 44.1 kHz with straight-line interpolation, which folds a harsh,
-  gritty edge into the treble. This converts it with a band-limited filter
-  instead (spurious tones 80-100 dB down instead of 3-60 dB).
+- **Smoother highs**: the 37.8 kHz speech and music has to be converted to
+  44.1 kHz. The PlayStation's own filter (which the original sound uses)
+  leaves spurious tones only 25-56 dB down, a gritty edge in the treble. This
+  converts it with a band-limited filter instead (80-100 dB down). The
+  cleaned speech and music always use it; this switch adds the rest.
 - **Level loud moments**: mixes with headroom and a peak limiter, so loud
   sound effects over music are levelled instead of flattened into crackle.
 

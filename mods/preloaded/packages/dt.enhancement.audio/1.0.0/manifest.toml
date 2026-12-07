@@ -28,7 +28,7 @@ default = "true"
 feature = "audio"
 id = "smooth"
 label = "Smoother highs"
-description = "Converts speech and music to 44.1 kHz with a band-limited filter instead of straight-line steps, which removes the harsh, gritty edge."
+description = "Converts speech and music to 44.1 kHz with a band-limited filter instead of the PlayStation's own interpolation filter, which removes the gritty edge in the treble. The cleaned speech and music always use it; this adds the rest."
 type = "boolean"
 default = "true"
 

@@ -3,16 +3,17 @@
  * the SPU's guest-visible state, so saves and replays are unaffected.
  *
  * Dark Tales streams all its speech and music as XA-ADPCM (4-bit, 37.8 kHz
- * mono). The stock runtime decodes each sector and steps it up to 44.1 kHz
- * with linear interpolation, which mirrors the spectrum above 18.9 kHz back
- * into the audible band (a harsh, gritty edge). Three switches:
+ * mono). The stock runtime decodes each sector and converts it to 44.1 kHz
+ * with the PlayStation's own zigzag interpolation filter, as the console does
+ * (spurious tones only 25-56 dB down, a gritty edge in the treble). Switches:
  *
  *   clean_xa  play the matching sector of the cleaned pack built from the
  *             player's disc (tools/audio/clean_xa.py: capped spectral hiss
  *             reduction), found by LBA, instead of the decoded ADPCM.
  *   smooth    band-limited 37.8 -> 44.1 kHz conversion (7/6 polyphase,
- *             Kaiser-windowed sinc, 17.5 kHz cut-off), continuous across
- *             sectors.
+ *             Kaiser-windowed sinc, 17.5 kHz cut-off, spurious tones 80-100
+ *             dB down), continuous across sectors. The cleaned pack always
+ *             goes through it; this switch adds the untouched ADPCM sectors.
  *   crisp_sfx cubic instead of Gaussian voice interpolation (brighter sound
  *             effects, but also more aliasing; off by default).
  *   limiter   unsaturated mix + look-ahead peak limiter (framework).
@@ -124,16 +125,6 @@ static inline int16_t dt_clamp(float v) {
     return (int16_t)lrintf(v);
 }
 
-/* Stock-equivalent linear step (used when 'smooth' is off but the pack is on). */
-static void dt_linear(const float *in, int16_t *out, int ch, int chans) {
-    for (int k = 0; k < DT_SECTOR_OUT; ++k) {
-        const int i = (k * 6) / 7, ph = (k * 6) % 7;
-        const float a = in[i], b = in[i + 1 < DT_SECTOR_IN ? i + 1 : i];
-        out[k * 2 + ch] = dt_clamp(a + (b - a) * (float)ph / 7.0f);
-        if (chans == 1) out[k * 2 + 1] = out[k * 2];
-    }
-}
-
 static int dt_xa_hook(uint32_t lba, uint8_t file, uint8_t channel, uint8_t coding,
                       int fresh, const int16_t *native, int native_frames,
                       int16_t *out, int max_frames) {
@@ -159,7 +150,6 @@ static int dt_xa_hook(uint32_t lba, uint8_t file, uint8_t channel, uint8_t codin
         float *cur = h + DT_TAPS;
         for (int i = 0; i < DT_SECTOR_IN; ++i)
             cur[i] = have_clean ? (float)clean[i] : (float)native[i * 2 + ch];
-        if (!s_smooth) { dt_linear(cur, out, ch, chans); continue; }
         /* Output k sits at input DT_T + k*6/7 of h (DT_T behind the stream). */
         for (int k = 0; k < DT_SECTOR_OUT; ++k) {
             const int ph = (k * 6) % 7;
