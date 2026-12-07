@@ -25,6 +25,7 @@ copy of the game.
 | Memory card | LOAD reads the card correctly (blank card: "no file"); saving happens after a story ending and is not yet tested |
 | Long unattended soak | 100,000 frames of attract mode, no errors |
 | Widescreen / ultrawide | optional mod: 16:9, 21:9, 32:9 or Fit to Window for the 3D story scenes (first story tested) |
+| English captions | optional mod, on by default: English captions for the spoken Japanese, and English versions of the Japanese text pictures (menus, memory card messages, newspaper headlines) |
 | Platforms | Windows 10/11 x64 only so far |
 
 The game streams models, speech/music (XA) and movies (STR) from your disc
@@ -132,6 +133,34 @@ The same moments of the first story at each setting, all at the same height
 
 The pictures live on the repository's separate `media` branch, which shares
 no history with `master` (`git clone --single-branch` skips them).
+
+## English captions
+
+The game is Japanese and fully voiced. The **English Captions** mod (launcher
+**Mods**, group Accessibility, on by default) has two parts:
+
+- **English captions**: while someone speaks, in the story movies and in the
+  3D scenes, an English caption appears at the bottom of the screen. The
+  runtime knows which XA audio sector the drive is playing, and the mod looks
+  that sector up in a caption table (`captions.txt` in the package). The
+  captions work on every renderer.
+- **English menu and newspaper text**: the game draws some Japanese text as
+  pictures (Yes/No, the memory card messages, the headline subtitles under
+  the newspapers, TIME OVER). This part replaces those pictures with English
+  ones. It needs the OpenGL renderer and uses the HD texture system, so it
+  takes the place of a pack chosen in **HD Texture Packs** while both are on.
+
+The translation is machine-assisted: the speech was transcribed with Whisper
+and translated by an AI, so expect some rough lines. Screams, grunts and
+other short exclamations have no caption. To change the wording, copy
+`captions.txt` (beside the executable, in
+`mods\bundled\dt.enhancement.captions\1.0.0\`), edit it, and pick your copy
+in the feature's **Caption file** setting. Each line is
+`<first sector> <last sector> <XA channel> <text>`; `\n` breaks a line.
+
+`tools\captions\` holds the scripts that build both parts from your own disc
+(map the XA streams, decode, transcribe, build the table, draw the English
+text pictures from a texture dump); see the comment at the top of each.
 
 ## Saves
 

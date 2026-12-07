@@ -54,7 +54,8 @@ psxrecomp_add_game_runtime(psx-runtime
     GEN_FULL_GLOB "generated/SLPS_023.16_full_*.c"
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
     # Trusted title plugins (mods/preloaded/packages selects them by id).
-    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/dt_widescreen.c"
+    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/dt_captions.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/dt_widescreen.c"
 )
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy

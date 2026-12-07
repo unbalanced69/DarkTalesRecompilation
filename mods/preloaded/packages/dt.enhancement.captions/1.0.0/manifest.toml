@@ -1,0 +1,52 @@
+format_version = 11
+id = "dt.enhancement.captions"
+version = "1.0.0"
+name = "English Captions"
+author = "DarkTalesRecomp"
+description = "English captions for the spoken Japanese dialogue and narration of Dark Tales."
+resolver = "declarative"
+
+[[target]]
+game_id = "SLPS-02316"
+
+[[feature]]
+id = "captions"
+name = "English captions"
+description = "Shows English captions at the bottom of the screen while characters speak, in game and in the story movies. The translation is machine-assisted. On by default; applies from the next start."
+group = "Accessibility"
+default_enabled = true
+
+[[resource]]
+feature = "captions"
+id = "captions"
+label = "Caption file"
+description = "The caption table (captions.txt). Leave unset to use the one this package ships; pick your own edited copy to change the wording."
+format = "file"
+file_patterns = "*.txt"
+file_description = "Caption tables"
+required = true
+default = "captions.txt"
+
+[[plugin]]
+feature = "captions"
+id = "dt.captions"
+
+[[feature]]
+id = "menu-text"
+name = "English menu and newspaper text"
+description = "Replaces the Japanese text drawn as pictures (Yes/No, memory card messages, the newspaper headline subtitles, TIME OVER) with English. Needs the OpenGL renderer. Uses the HD texture system, so it takes the place of a pack chosen in HD Texture Packs while both are on. Applies from the next start."
+group = "Accessibility"
+default_enabled = true
+
+[[resource]]
+feature = "menu-text"
+id = "textures"
+label = "Text texture pack"
+description = "Folder with the English replacements (a replacements folder inside). Leave unset to use the one this package ships."
+format = "directory"
+required = true
+default = "textures"
+
+[[plugin]]
+feature = "menu-text"
+id = "dt.menu-text"
