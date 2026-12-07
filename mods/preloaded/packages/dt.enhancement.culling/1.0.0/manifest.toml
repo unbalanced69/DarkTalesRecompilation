@@ -1,0 +1,21 @@
+format_version = 11
+id = "dt.enhancement.culling"
+version = "1.0.0"
+name = "Steady Model Faces"
+author = "DarkTalesRecomp"
+description = "Stops small faces of 3D models from blinking in and out."
+resolver = "declarative"
+
+[[target]]
+game_id = "SLPS-02316"
+
+[[feature]]
+id = "culling"
+name = "Steady Model Faces"
+description = "Small, thin faces of 3D models (for example the cartridges in the open revolver cylinder) blink in and out from frame to frame, because the PlayStation decides which way a face points from whole-pixel positions. This decides it from the exact positions for the drawn models only. Needs Geometry correction in Settings (it supplies the exact positions); without it nothing changes. On by default. Applies from the next start."
+group = "Display"
+default_enabled = true
+
+[[plugin]]
+feature = "culling"
+id = "dt.culling"
