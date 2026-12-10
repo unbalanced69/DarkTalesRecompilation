@@ -94,7 +94,8 @@ starvation_dump.jsonl
 
 # Dark Tales recomp: no disc-derived or machine-specific data, ever.
 /disc_probe*.json
-/.github/
+/.github/*
+!/.github/workflows/
 *.ecm
 *.pbp
 /S[CL][UEP][SMD]_*
@@ -138,3 +139,12 @@ overlay_captures*.json
 dt-audio/
 xa_clean.idx
 xa_clean.pcm
+
+# Release kit (scripts/install.ps1, scripts/make_play_folder.ps1)
+# Play folder: code compiled from your disc, never committed or shared.
+/DarkTales/
+# Toolchain downloaded by scripts/install.ps1
+/toolchain/
+/toolchain-unpack/
+/toolchain-download.zip
+/*.lnk

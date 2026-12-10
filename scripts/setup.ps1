@@ -46,7 +46,12 @@ $env:RETCOMM_PYTHON = "$tc\python\python.exe"
 $env:PYTHONHOME = $null; $env:PYTHONPATH = $null; $env:PYTHONNOUSERSITE = "1"
 $env:ZLIB_ROOT = "$tc\deps"; $env:SDL3_DIR = "$tc\deps\lib\cmake\SDL3"
 $Python = "$tc\python\python.exe"
-foreach ($c in "git", "bash") { if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { Fail "$c not found (install Git for Windows)" } }
+# bash runs the framework's build scripts: Git for Windows' bash if installed,
+# else the toolchain's busybox one (release kits need no Git install).
+if (-not (Get-Command bash -ErrorAction SilentlyContinue) -and (Test-Path "$tc\busybox\bin\bash.exe")) {
+    $env:Path = "$env:Path;$tc\busybox\bin"
+}
+if (-not (Get-Command bash -ErrorAction SilentlyContinue)) { Fail "bash not found (install Git for Windows)" }
 
 $jobs = $env:JOBS
 if (-not $jobs) {
@@ -65,6 +70,7 @@ if ($env:PSXRECOMP_FRAMEWORK) {
 } else {
     $Fw = Join-Path $Root "psxrecomp"
     if (-not (Test-Path "$Fw\runtime\runtime.cmake") -or -not (Test-Path "$Root\recomp-ui\src")) {
+        if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "git not found (install Git for Windows) and psxrecomp/ or recomp-ui/ is missing" }
         Write-Host "  fetching submodules"
         Run git @("-C", $Root, "submodule", "update", "--init", "--recursive")
     }

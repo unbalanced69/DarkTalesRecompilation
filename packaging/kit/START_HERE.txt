@@ -1,0 +1,52 @@
+Dark Tales: From the Lost Soul Recompiled @VERSION@ - build kit for Windows 10/11 x64
+
+This kit contains NO game code and NO game data. It builds a native PC
+version of Dark Tales: From the Lost Soul from YOUR OWN copy of the disc.
+
+You need
+  - Your Dark Tales - From the Lost Soul (Japan, SLPS-02316) disc image as
+    .cue + .bin (one data track, one audio track).
+  - About 3 GB of free disk space, 16 GB of RAM and, the first time, an
+    internet connection (the build tools, about 200 MB, are downloaded
+    once).
+
+Build (once)
+  1. Unzip this folder somewhere with a short path, for example
+     C:\Games\DarkTales (no OneDrive or Program Files folders).
+  2. Double-click "Build Dark Tales.bat".
+  3. Choose your .cue file when asked. The disc is checked, the game code
+     is recompiled from it and built. This takes a few minutes.
+
+Play
+  Double-click the "Dark Tales" shortcut (in this folder, and on your
+  desktop if you said yes). It starts DarkTales\DarkTales_Recompiled.exe.
+  The DarkTales folder holds everything the game needs and your settings.
+  It contains code compiled from your disc: keep it for yourself.
+  The game reads its speech, music and movies from your disc image while
+  it runs, so leave the .cue and .bin where they are.
+  The launcher opens first: set up controls and display options there.
+  This is the Japanese release: Circle confirms, Cross cancels; START
+  skips movies. The first time a story loads a new area there can be a
+  short pause while that code is compiled; it is kept for next time.
+
+Mods (launcher, Mods page)
+  - English Captions (on): English captions for the spoken Japanese, and
+    English menu, memory card and newspaper text (OpenGL renderer).
+  - Steady Model Faces (on): stops thin parts of 3D models blinking.
+  - Widescreen: 16:9, 21:9, 32:9 or fit to window for the 3D scenes.
+  - Clean Audio (off): less hiss and a cleaner treble. Its hiss reduction
+    needs a pack made from your disc; see "Clean audio" in README.md.
+    Put the dt-audio folder it makes into the DarkTales folder.
+
+Saves
+  Memory cards are standard 128 KB .mcd files (emulators can read them) in
+  %APPDATA%\dark-tales-recomp. Use the shortcut: it tells the game to keep
+  them there.
+
+Updating
+  Unzip a newer kit into a new folder and run "Build Dark Tales.bat" again.
+  Memory cards stay in %APPDATA%. To keep your settings too, first copy the
+  old kit's DarkTales folder into the new kit folder; the build keeps your
+  settings and replaces only the game files.
+
+More: README.md, or https://github.com/unbalanced69/DarkTalesRecompilation
