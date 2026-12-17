@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract the executables this port recompiles from the user's own disc image.
 
-Resolves a .cue to its data track, walks the ISO9660 filesystem, reads
+Resolves a .cue (or .chd) to its data track, walks the ISO9660 filesystem, reads
 SYSTEM.CNF for the boot executable, and copies out the boot EXE plus every
 other file that carries a PS-X EXE header, plus any raw code overlays named
 with --extra (fnmatch patterns on the ISO path). Prints one line per file:
@@ -11,6 +11,7 @@ Nothing extracted here may be committed (see scripts/hooks/pre-commit).
 import argparse
 import fnmatch
 import hashlib
+import os
 import re
 import struct
 import sys
@@ -85,16 +86,47 @@ class Iso:
                 out.append((full, elba, esz))
 
 
+class ChdIso(Iso):
+    """The same filesystem read through a .chd, with the framework's reader."""
+
+    def __init__(self, path: Path):
+        root = Path(__file__).resolve().parents[1]
+        fw = Path(os.environ.get("PSXRECOMP_FRAMEWORK") or root / "psxrecomp")
+        sys.path.insert(0, str(fw / "tools"))
+        import psx_chd
+        lib = psx_chd.find_libchdr(root, fw)
+        if lib is None:
+            sys.exit("extract_disc: the CHD reader (libchdr) is not built")
+        try:
+            self.disc = psx_chd.ChdDisc(path, psx_chd.LibChdr(lib))
+            track = self.disc.tracks[0]
+            self.off = {"MODE2/2352": 24, "MODE1/2352": 16}.get(track.cue_mode)
+        except psx_chd.ChdError as e:
+            sys.exit(f"extract_disc: {e}")
+        if self.off is None:
+            sys.exit(f"extract_disc: track 1 of {path} is not a data track")
+        self.first = track.chd_frame_start + track.stored_pregap
+        self.frame_size = psx_chd.CD_FRAME_SIZE
+
+    def sector(self, lba: int) -> bytes:
+        hunk, frame = divmod(self.first + lba, self.disc.frames_per_hunk)
+        at = frame * self.frame_size + self.off
+        return self.disc._hunk(hunk)[at:at + 2048]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cue", type=Path)
+    ap.add_argument("cue", type=Path, help="the disc image: .cue or .chd")
     ap.add_argument("--out", type=Path, required=True, help="output directory (gitignored)")
     ap.add_argument("--extra", action="append", default=[],
                     help="also extract files matching this ISO-path pattern (repeatable)")
     args = ap.parse_args()
 
-    bin_path, ss, off = data_track(args.cue)
-    iso = Iso(bin_path, ss, off)
+    if args.cue.suffix.lower() == ".chd":
+        iso = ChdIso(args.cue)
+    else:
+        bin_path, ss, off = data_track(args.cue)
+        iso = Iso(bin_path, ss, off)
     files = iso.files()
     by_name = {f[0].upper(): f for f in files}
 
