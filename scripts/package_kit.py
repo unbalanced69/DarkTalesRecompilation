@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the Windows build kit: dist/DarkTales-<version>-windows-kit.zip.
+"""Package the Windows build kit: dist/DarkTales-<version>-windows-x64-kit.zip.
 
 The kit is this repository and all of its submodules, tracked files only
 (git ls-files --recurse-submodules), plus the player-facing files from
@@ -91,12 +91,16 @@ def main():
     if bad:
         sys.exit("package_kit: refusing to ship:\n  " + "\n  ".join(bad))
 
+    # RecompLauncher only reads the copy inside the release.
+    if "recomplauncher.json" not in files:
+        sys.exit("package_kit: recomplauncher.json is not tracked, so the kit would ship without it")
+
     rev = {"DarkTalesRecompilation": git("rev-parse", "HEAD").strip()}
     for l in git("submodule", "status", "--recursive").splitlines():
         sha, path = l[1:].split()[:2]
         rev[path] = sha
 
-    name = f"DarkTales-{version}-windows-kit"
+    name = f"DarkTales-{version}-windows-x64-kit"
     os.makedirs(a.out, exist_ok=True)
     out = os.path.join(a.out, name + ".zip")
     tmp = out + ".part"

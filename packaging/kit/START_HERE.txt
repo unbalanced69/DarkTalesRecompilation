@@ -5,7 +5,7 @@ version of Dark Tales: From the Lost Soul from YOUR OWN copy of the disc.
 
 You need
   - Your Dark Tales - From the Lost Soul (Japan, SLPS-02316) disc image as
-    .cue + .bin (one data track, one audio track).
+    .cue + .bin (one data track, one audio track), or as a .chd.
   - About 3 GB of free disk space, 16 GB of RAM and, the first time, an
     internet connection (the build tools, about 200 MB, are downloaded
     once).
@@ -14,8 +14,11 @@ Build (once)
   1. Unzip this folder somewhere with a short path, for example
      C:\Games\DarkTales (no OneDrive or Program Files folders).
   2. Double-click "Build Dark Tales.bat".
-  3. Choose your .cue file when asked. The disc is checked, the game code
+  3. Choose your .cue or .chd file when asked. The disc is checked, the game code
      is recompiled from it and built. This takes a few minutes.
+
+Installed with RecompLauncher? It does all of this for you: just press Play.
+Memory cards are then in the game folder's recompdata\saves.
 
 Play
   Double-click the "Dark Tales" shortcut (in this folder, and on your
@@ -23,7 +26,7 @@ Play
   The DarkTales folder holds everything the game needs and your settings.
   It contains code compiled from your disc: keep it for yourself.
   The game reads its speech, music and movies from your disc image while
-  it runs, so leave the .cue and .bin where they are.
+  it runs, so leave it (the .cue and .bin, or .chd) where it is.
   The launcher opens first: set up controls and display options there.
   This is the Japanese release: Circle confirms, Cross cancels; START
   skips movies. The first time a story loads a new area there can be a
