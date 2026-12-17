@@ -6,6 +6,10 @@
 
 English captions are on by default; widescreen and Clean Audio are on the launcher's Mods page. [RecompLauncher](https://recomplauncher.com/game/darktalesrecompilation) can do all of this for you: it installs the kit, asks for your disc image, builds the game and starts it.
 
+**New in 0.1.2**
+
+- Building by double-click also works in folders with accented or non-English letters (for example `C:\Users\José`). 0.1.1 fixed this only for RecompLauncher.
+
 **New in 0.1.1**
 
 - RecompLauncher can install, build and start the game.
