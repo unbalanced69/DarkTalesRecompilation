@@ -205,14 +205,17 @@ if (-not $exe) { Fail "DarkTales_Recompiled.exe not found in the DarkTales play 
 $cards = Join-Path $env:APPDATA "dark-tales-recomp"
 New-Item -ItemType Directory -Force $cards | Out-Null
 function New-GameShortcut([string]$lnkPath) {
-    $sh = New-Object -ComObject WScript.Shell
-    $l = $sh.CreateShortcut($lnkPath)
-    $l.TargetPath = $exe.FullName
+    # Shell.Application, not WScript.Shell: that one fails on letters outside the
+    # PC's own code page. It fills in an existing (here empty) .lnk file.
+    [IO.File]::WriteAllBytes($lnkPath, [byte[]]@())
+    $dir = (New-Object -ComObject Shell.Application).NameSpace([string](Split-Path -Parent $lnkPath))
+    $l = $dir.ParseName([string](Split-Path -Leaf $lnkPath)).GetLink
+    $l.Path = $exe.FullName
     $l.Arguments = "--memcard-dir `"$cards`""
     $l.WorkingDirectory = $exe.DirectoryName
-    $l.IconLocation = "$($exe.FullName),0"
+    $l.SetIconLocation($exe.FullName, 0)
     $l.Description = "Dark Tales Recompiled"
-    $l.Save()
+    $l.Save($lnkPath)
     Write-Host "  $lnkPath"
 }
 New-GameShortcut (Join-Path $Root "Dark Tales.lnk")

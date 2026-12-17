@@ -19,6 +19,9 @@ param([Parameter(Mandatory = $true)][string]$Cue)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
+# CMake writes long build commands to UTF-8 .bat files, and cmd reads those in the
+# console's code page: without this the build fails in folders with accented letters.
+try { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } catch { }
 
 # Known release: Dark Tales - From the Lost Soul (Japan), SLPS-02316.
 # One data track plus one CD-DA track. SLPS_023.16 is the only PS-X EXE;
