@@ -1,5 +1,7 @@
 # Dark Tales: From the Lost Soul, Recompiled
 
+<a href="https://recomplauncher.com/game/darktalesrecompilation"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A native PC build of *Dark Tales: From the Lost Soul* (PlayStation, Japan,
 SLPS-02316, Sammy / Vertex / ZERO, 1999). The game's MIPS executable is
 statically recompiled to C by
@@ -36,12 +38,12 @@ image at run time.
 ## Quick start: release kit (Windows 10/11 x64)
 
 The [Releases](https://github.com/unbalanced69/DarkTalesRecompilation/releases)
-page has a build kit, `DarkTales-<version>-windows-kit.zip`. Like this
+page has a build kit, `DarkTales-<version>-windows-x64-kit.zip`. Like this
 repository it holds no game code; it builds the game from your disc without
 Git or any manual setup.
 
 1. Unzip it to a short path, for example `C:\Games\DarkTales`.
-2. Run **Build Dark Tales.bat** and choose your `.cue` (see the disc
+2. Run **Build Dark Tales.bat** and choose your `.cue` or `.chd` (see the disc
    requirements below). The first run downloads the RetroPorting toolchain
    (about 200 MB, checked by SHA-256) into the kit's `toolchain\` folder, then
    runs `scripts\setup.ps1`.
@@ -53,6 +55,18 @@ The build copies just what the game needs into the kit's `DarkTales\` folder
 keeps memory cards in `%APPDATA%\dark-tales-recomp\`. Running the build again
 replaces the game files and keeps your settings. The folder holds code
 compiled from your disc: it is for your own use, do not share it.
+
+### RecompLauncher
+
+[RecompLauncher](https://recomplauncher.com) installs the same kit from this
+repository's releases and reads `recomplauncher.json` at the top of it. It
+asks for your `.cue` or `.chd`, then runs the build without a window
+(`Build Dark Tales.bat -Prepare`, which prints progress lines and skips the
+shortcuts). Play starts the game with your disc, straight past its own
+launcher window; the game's page has a setting to show that window, where the
+controls and mods are. Memory cards are in the game folder's
+`recompdata\saves`, not `%APPDATA%`. A new release builds again and keeps your
+settings. Windows only: the setup step has not been tried under Proton.
 
 ### Publishing a release (maintainers)
 
@@ -70,7 +84,7 @@ The rest of this file is for building from a git checkout.
 ## Requirements (Windows 10/11 x64)
 
 - Your own dump of *Dark Tales - From the Lost Soul (Japan)* as `.cue` +
-  `.bin` (one data track, one audio track). SHA-1 of the data track
+  `.bin` (one data track, one audio track), or as a `.chd`. SHA-1 of the data track
   (Track 1): `54b535e8ab3ad5f9dc3699682f681ec2c110b75a`.
 - Git for Windows: `winget install Git.Git`
 - The RetroPorting toolchain (clang, CMake, Ninja, Python, SDL3): download
@@ -250,7 +264,7 @@ Runtime command-line options (pass through `DarkTales.ps1`):
 | Option | Effect |
 | --- | --- |
 | `--no-launcher` | skip the launcher |
-| `--disc <cue>` | disc image |
+| `--disc <file>` | disc image (`.cue` or `.chd`) |
 | `--memcard-dir <dir>` | memory card folder |
 | `--renderer software\|opengl\|vulkan` | renderer |
 | `--capture-out <dir> --capture-every N --exit-at-frame N` | unattended run in a hidden window: write frames as PNG and exit |
