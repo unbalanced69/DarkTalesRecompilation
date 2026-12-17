@@ -91,6 +91,7 @@ starvation_dump.jsonl
 !/disc_probe.*.json
 !/disc_set.json
 !/.recomp.json
+!/recomplauncher.json
 
 # Dark Tales recomp: no disc-derived or machine-specific data, ever.
 /disc_probe*.json
