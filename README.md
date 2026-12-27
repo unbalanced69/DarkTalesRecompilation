@@ -1,6 +1,9 @@
 # Dark Tales: From the Lost Soul, Recompiled
 
 <a href="https://recomplauncher.com/game/darktalesrecompilation"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://quiverlauncher.com/apps/dark-tales-from-the-lost-soul-dark-tales-from-the-lost-soul-recompiled">
+  <img src="https://quiverlauncher.com/badges/available-on-quiver.png" alt="Available on Quiver Launcher" height="56" />
+</a>
 
 A native PC build of *Dark Tales: From the Lost Soul* (PlayStation, Japan,
 SLPS-02316, Sammy / Vertex / ZERO, 1999). The game's MIPS executable is
